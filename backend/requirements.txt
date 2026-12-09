@@ -1,7 +1,6 @@
 fastapi
-uvicorn[standard]
+uvicorn
 numpy
-pandas
 scikit-learn==1.6.1
 sgp4
 joblib

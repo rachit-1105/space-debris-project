@@ -1,10 +1,11 @@
 
+import json
 import os
+import warnings
 from datetime import datetime, timezone
 
 import numpy as np
-import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from joblib import load
@@ -30,9 +31,10 @@ app.add_middleware(
 
 model = load(MODEL_PATH)
 
-import json
 with open(FEATURES_PATH, "r", encoding="utf-8") as file:
     FEATURE_NAMES = json.load(file)
+
+router = APIRouter()
 
 
 class TLERequest(BaseModel):
@@ -132,7 +134,7 @@ def extract_features(line1: str, line2: str):
     return feature_values, row
 
 
-@app.get("/")
+@router.get("/")
 def root():
     return {
         "message": "Space Debris Detection API is running",
@@ -140,20 +142,26 @@ def root():
     }
 
 
-@app.get("/health")
+@router.get("/health")
 def health():
     return {"status": "ok", "model_loaded": model is not None}
 
 
-@app.post("/predict")
+@router.post("/predict")
 def predict(request: TLERequest):
     try:
         features, row = extract_features(request.line1, request.line2)
 
-        input_df = pd.DataFrame([row], columns=FEATURE_NAMES)
-        prediction = int(model.predict(input_df)[0])
+        input_array = np.array([row], dtype=float)
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore",
+                message="X does not have valid feature names",
+                category=UserWarning,
+            )
+            prediction = int(model.predict(input_array)[0])
+            probabilities = model.predict_proba(input_array)[0]
 
-        probabilities = model.predict_proba(input_df)[0]
         class_probabilities = {
             str(class_label): float(probability)
             for class_label, probability
@@ -174,3 +182,7 @@ def predict(request: TLERequest):
         raise HTTPException(status_code=400, detail=str(error))
     except Exception as error:
         raise HTTPException(status_code=500, detail=f"Inference failed: {str(error)}")
+
+
+app.include_router(router)
+app.include_router(router, prefix="/api")

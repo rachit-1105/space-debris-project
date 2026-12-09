@@ -3,8 +3,14 @@ __pycache__
 *.pyc
 data/
 tle_data/
+trained_artifacts/
 *.ipynb
-*.py
-*.txt
+train_detection.py
+hourly_download.py
+bundle_textures.py
+requirements-train.txt
+outputs
+index_before_backend.html
+space_debris_dashboard_redesigned.html
 .idea
 .DS_Store

@@ -2978,7 +2978,13 @@
         'Sending the TLE to the trained Random Forest model...';
 
       try {
-        const response = await fetch('https://aquarium-criticism-ceo-condos.trycloudflare.com/predict', {
+        const isLocalStatic =
+          window.location.protocol === 'file:' ||
+          ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+            window.location.port !== '8000' &&
+            window.location.port !== '3000');
+        const predictUrl = isLocalStatic ? 'http://127.0.0.1:8000/api/predict' : '/api/predict';
+        const response = await fetch(predictUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ line1: l1, line2: l2 })
