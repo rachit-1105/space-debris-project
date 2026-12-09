@@ -1,0 +1,12 @@
+                      precision    recall  f1-score   support
+
+Active Satellite (0)       0.99      0.99      0.99      2080
+          Debris (1)       0.96      0.98      0.97       555
+
+            accuracy                           0.99      2635
+           macro avg       0.98      0.98      0.98      2635
+        weighted avg       0.99      0.99      0.99      2635
+
+Confusion matrix:
+[[2055   25]
+ [  11  544]]

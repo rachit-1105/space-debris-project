@@ -1,0 +1,22 @@
+[
+  "eccentricity",
+  "inclination",
+  "raan",
+  "arg_perigee",
+  "mean_anomaly",
+  "mean_motion",
+  "semi_major_axis",
+  "x",
+  "y",
+  "z",
+  "vx",
+  "vy",
+  "vz",
+  "altitude",
+  "perigee",
+  "apogee",
+  "orbital_period",
+  "distance_from_center",
+  "specific_orbital_energy",
+  "velocity_magnitude"
+]

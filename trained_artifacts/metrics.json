@@ -1,0 +1,31 @@
+{
+  "model": "RandomForestClassifier",
+  "n_estimators": 100,
+  "random_state": 42,
+  "smote_random_state": 42,
+  "test_size": 0.2,
+  "stratified_split": true,
+  "total_records": 13172,
+  "active_satellites_class_0": 10399,
+  "debris_class_1": 2773,
+  "training_records_before_smote": 10537,
+  "training_records_after_smote": 16638,
+  "test_records": 2635,
+  "test_accuracy": 0.9863377609108159,
+  "debris_precision": 0.9560632688927944,
+  "debris_recall": 0.9801801801801802,
+  "debris_f1": 0.9679715302491103,
+  "oob_score": 0.9935088351965381,
+  "mean_training_cv_score": 0.9890864372755853,
+  "mean_validation_cv_score": 0.977609108159393,
+  "confusion_matrix": [
+    [
+      2055,
+      25
+    ],
+    [
+      11,
+      544
+    ]
+  ]
+}
