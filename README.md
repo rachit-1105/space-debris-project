@@ -1,5 +1,7 @@
 # Space Debris Detection and Trajectory Prediction
 
+**Live Website:** [https://space-debris-project-beta.vercel.app](https://space-debris-project-beta.vercel.app)
+
 ## Project Overview
 
 Space debris poses a significant threat to satellites, space missions, and other orbital assets. This project aims to tackle two critical challenges in space debris management:
